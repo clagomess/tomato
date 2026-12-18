@@ -127,12 +127,16 @@ public class MediaType {
 
     public final static String HTTP_CONTENT_TYPE = "Content-Type";
 
-    public final static MediaType WILDCARD = new MediaType("*", "*");
-    public final static MediaType TEXT_PLAIN = new MediaType("text", "plain");
+    public final static MediaType APPLICATION_JAVASCRIPT = new MediaType("application", "javascript");
     public final static MediaType APPLICATION_JSON = new MediaType("application", "json");
-    public final static MediaType TEXT_HTML = new MediaType("text", "html");
-    public final static MediaType TEXT_XML = new MediaType("text", "xml");
+    public final static MediaType APPLICATION_SOAP_XML = new MediaType("application", "soap+xml");
     public final static MediaType APPLICATION_XML = new MediaType("application", "xml");
+    public final static MediaType IMAGE_SVG_XML = new MediaType("image", "svg+xml");
+    public final static MediaType TEXT_CSS = new MediaType("text", "css");
+    public final static MediaType TEXT_HTML = new MediaType("text", "html");
+    public final static MediaType TEXT_PLAIN = new MediaType("text", "plain");
+    public final static MediaType TEXT_XML = new MediaType("text", "xml");
+    public final static MediaType WILDCARD = new MediaType("*", "*");
 
     public final static String TEXT_PLAIN_TYPE = "text/plain";
     public final static String APPLICATION_OCTET_STREAM_TYPE = "application/octet-stream";
