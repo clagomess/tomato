@@ -1,0 +1,25 @@
+{
+  "id" : "dNQCdFbc",
+  "createTime" : "2026-12-18T10:42:12",
+  "updateTime" : "2026-12-18T10:42:23",
+  "name" : "bootstrap.min.js",
+  "method" : "GET",
+  "url" : "https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.min.js",
+  "urlParam" : {
+    "charset" : "UTF-8",
+    "path" : [ ],
+    "query" : [ ]
+  },
+  "headers" : [ ],
+  "cookies" : [ ],
+  "auth" : {
+    "type" : "NO_AUTH"
+  },
+  "body" : {
+    "type" : "NO_BODY",
+    "charset" : "UTF-8"
+  },
+  "config" : {
+    "proxyId" : null
+  }
+}

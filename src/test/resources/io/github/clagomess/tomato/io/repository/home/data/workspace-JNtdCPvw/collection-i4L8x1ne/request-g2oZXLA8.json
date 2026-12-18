@@ -1,0 +1,25 @@
+{
+  "id" : "g2oZXLA8",
+  "createTime" : "2026-12-18T10:41:36",
+  "updateTime" : "2026-12-18T10:41:54",
+  "name" : "bootstrap.min.css",
+  "method" : "GET",
+  "url" : "https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css",
+  "urlParam" : {
+    "charset" : "UTF-8",
+    "path" : [ ],
+    "query" : [ ]
+  },
+  "headers" : [ ],
+  "cookies" : [ ],
+  "auth" : {
+    "type" : "NO_AUTH"
+  },
+  "body" : {
+    "type" : "NO_BODY",
+    "charset" : "UTF-8"
+  },
+  "config" : {
+    "proxyId" : null
+  }
+}

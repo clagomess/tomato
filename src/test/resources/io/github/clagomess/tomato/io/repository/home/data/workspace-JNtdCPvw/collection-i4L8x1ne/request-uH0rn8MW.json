@@ -1,0 +1,25 @@
+{
+  "id" : "uH0rn8MW",
+  "createTime" : "2026-12-18T11:06:24",
+  "updateTime" : "2026-12-18T11:07:08",
+  "name" : "arrow_down.svg",
+  "method" : "GET",
+  "url" : "{{echoServer}}/arrow_down.svg",
+  "urlParam" : {
+    "charset" : "UTF-8",
+    "path" : [ ],
+    "query" : [ ]
+  },
+  "headers" : [ ],
+  "cookies" : [ ],
+  "auth" : {
+    "type" : "NO_AUTH"
+  },
+  "body" : {
+    "type" : "NO_BODY",
+    "charset" : "UTF-8"
+  },
+  "config" : {
+    "proxyId" : null
+  }
+}

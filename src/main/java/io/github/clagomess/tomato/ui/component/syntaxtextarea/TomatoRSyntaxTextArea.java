@@ -11,6 +11,7 @@ import javax.swing.event.DocumentListener;
 import java.io.IOException;
 import java.util.LinkedList;
 import java.util.List;
+import java.util.Map;
 import java.util.function.Consumer;
 
 import static io.github.clagomess.tomato.io.http.MediaType.*;
@@ -57,20 +58,23 @@ public class TomatoRSyntaxTextArea extends RSyntaxTextArea {
         });
     }
 
+    private static final Map<MediaType, String> SYNTAX_STYLE_MAP = Map.of(
+            APPLICATION_JAVASCRIPT, SyntaxConstants.SYNTAX_STYLE_JAVASCRIPT,
+            APPLICATION_JSON, SyntaxConstants.SYNTAX_STYLE_JSON,
+            APPLICATION_SOAP_XML, SyntaxConstants.SYNTAX_STYLE_XML,
+            APPLICATION_XML, SyntaxConstants.SYNTAX_STYLE_XML,
+            IMAGE_SVG_XML, SyntaxConstants.SYNTAX_STYLE_XML,
+            TEXT_CSS, SyntaxConstants.SYNTAX_STYLE_CSS,
+            TEXT_HTML, SyntaxConstants.SYNTAX_STYLE_HTML,
+            TEXT_XML, SyntaxConstants.SYNTAX_STYLE_XML
+    );
+
     public void setSyntaxStyle(MediaType contentType){
-        if(contentType.isCompatible(APPLICATION_JSON)) {
-            setSyntaxEditingStyle(SyntaxConstants.SYNTAX_STYLE_JSON);
-            return;
-        }
-
-        if(contentType.isCompatible(TEXT_HTML)) {
-            setSyntaxEditingStyle(SyntaxConstants.SYNTAX_STYLE_HTML);
-            return;
-        }
-
-        if(contentType.isCompatible(TEXT_XML)) {
-            setSyntaxEditingStyle(SyntaxConstants.SYNTAX_STYLE_XML);
-            return;
+        for(var entry : SYNTAX_STYLE_MAP.entrySet()){
+            if(contentType.isCompatible(entry.getKey())) {
+                setSyntaxEditingStyle(entry.getValue());
+                return;
+            }
         }
 
         setSyntaxEditingStyle(SyntaxConstants.SYNTAX_STYLE_NONE);
