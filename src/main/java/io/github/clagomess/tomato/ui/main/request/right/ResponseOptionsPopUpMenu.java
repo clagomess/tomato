@@ -31,7 +31,7 @@ public class ResponseOptionsPopUpMenu extends JPopupMenu {
 
         var mOpenResponseFile = new JMenuItem("Open Response File");
         mOpenResponseFile.addActionListener(e -> {
-            var httpResponse = parent.getResponseDto().getHttpResponse();
+            var httpResponse = parent.getResponse().getHttpResponse();
 
             new WaitExecution(parent)
                     .thenBackground(() -> openResponseFile(httpResponse))
@@ -41,7 +41,7 @@ public class ResponseOptionsPopUpMenu extends JPopupMenu {
 
         var mCopyResponseFilePath = new JMenuItem("Copy Response File Path");
         mCopyResponseFilePath.addActionListener(e -> new WaitExecution(parent).thenEdt(() ->
-                copyResponseFilePath(parent.getResponseDto().getHttpResponse())
+                copyResponseFilePath(parent.getResponse().getHttpResponse())
         ).execute());
         add(mCopyResponseFilePath);
     }

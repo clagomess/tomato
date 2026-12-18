@@ -95,6 +95,14 @@ public class DtoTableModel<T> extends AbstractTableModel {
         fireTableRowsInserted(data.size()-1, data.size()-1);
     }
 
+    public void addRows(Collection<T> rows){
+        if(rows.isEmpty()) return;
+
+        int firstRow = data.size();
+        data.addAll(rows);
+        fireTableRowsInserted(firstRow, data.size()-1);
+    }
+
     public void clear(){
         int size = data.size();
         if(size == 0) return;

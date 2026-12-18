@@ -13,7 +13,6 @@ import io.github.clagomess.tomato.ui.component.syntaxtextarea.TomatoRSyntaxTextA
 import io.github.clagomess.tomato.ui.component.tablemanager.TableManager;
 import io.github.clagomess.tomato.ui.main.request.right.cookie.CookieTable;
 import lombok.Getter;
-import lombok.extern.slf4j.Slf4j;
 import net.miginfocom.swing.MigLayout;
 import org.jspecify.annotations.NonNull;
 
@@ -23,7 +22,6 @@ import java.io.File;
 
 import static javax.swing.SwingUtilities.invokeLater;
 
-@Slf4j
 @Getter
 public class ResponseTabContent extends JPanel {
     private static final Icon MAGIC_WAND_ICON = new BxsMagicWandIcon();
@@ -42,7 +40,7 @@ public class ResponseTabContent extends JPanel {
     private CookieTable cookieTable;
     private RawTextArea txtHTTPDebug;
 
-    private ResponseDto responseDto = null;
+    private ResponseDto response = null;
 
     public ResponseTabContent(
             TabKey tabKey
@@ -117,46 +115,45 @@ public class ResponseTabContent extends JPanel {
         statusResponse.reset();
     }
 
-    public void update(@NonNull ResponseDto responseDto){
-        this.responseDto = responseDto;
-        txtHTTPDebug.setText(responseDto.getRequestDebug());
+    public void update(@NonNull ResponseDto response){
+        this.response = response;
 
-        if(responseDto.isRequestStatus()) {
-            setButtonsEnabled(true);
+        new WaitExecution(this)
+                .thenEdt(() -> statusResponse.update(response))
+                .thenEdt(() -> txtHTTPDebug.setText(response.getRequestDebug()))
+                .execute();
 
-            txtResponse.setSyntaxStyle(
-                    responseDto.getHttpResponse().isRenderBodyByContentType() ?
-                    responseDto.getHttpResponse().getContentType() :
-                    MediaType.TEXT_PLAIN
-            );
+        if(!response.isRequestStatus()) return;
 
-            txtResponse.setText(responseDto.getHttpResponse().getBodyAsString());
+        var contentType = response.getHttpResponse().isRenderBodyByContentType()
+                ? response.getHttpResponse().getContentType()
+                : MediaType.TEXT_PLAIN;
 
-            tblResponseHeader.getModel().clear();
-            responseDto.getHttpResponse().getHeaders().forEach((key, value) -> {
-                value.forEach(item -> {
-                    tblResponseHeader.getModel().addRow(new KeyValueTMDto(
-                            key,
-                            item
-                    ));
-                });
-            });
-
-            cookieTable.refresh(responseDto.getHttpResponse().getCookies());
-        }
-
-        statusResponse.update(responseDto);
+        new WaitExecution(this)
+                .thenEdt(() -> txtResponse.setSyntaxStyle(contentType))
+                .thenEdt(() -> txtResponse.setText(response.getHttpResponse().getBodyAsString()))
+                .thenEdt(() -> setButtonsEnabled(true))
+                .thenEdt(() -> tblResponseHeader.getModel().clear())
+                .thenEdt(() -> {
+                    var itens = response.getHttpResponse().getHeaders().entrySet().stream()
+                            .flatMap(entry -> entry.getValue().stream()
+                                    .map(value -> new KeyValueTMDto(entry.getKey(), value)))
+                            .toList();
+                    tblResponseHeader.getModel().addRows(itens);
+                })
+                .thenEdt(() -> cookieTable.refresh(response.getHttpResponse().getCookies()))
+                .execute();
     }
 
     protected void btnBeautifyResponseAction(){
-        new BeautifierDialog(this, responseDto.getHttpResponse().getContentType())
-                .beautify(responseDto.getHttpResponse().getBody(), result -> {
-                    responseDto.getHttpResponse().setBody(result);
+        new BeautifierDialog(this, response.getHttpResponse().getContentType())
+                .beautify(response.getHttpResponse().getBody(), result -> {
+                    response.getHttpResponse().setBody(result);
 
                     SwingUtilities.invokeLater(() -> {
-                        txtResponse.setText(responseDto.getHttpResponse().getBodyAsString());
+                        txtResponse.setText(response.getHttpResponse().getBodyAsString());
                         txtResponse.setCaretPosition(0);
-                        statusResponse.update(responseDto);
+                        statusResponse.update(response);
                     });
                 });
     }
@@ -164,8 +161,8 @@ public class ResponseTabContent extends JPanel {
     protected void btnSaveResponseAction(){
         new WaitExecution(this, btnSaveResponse).thenEdt(() -> {
             var file = new FileExport(this);
-            file.setSelectedFile(new File(responseDto.getHttpResponse().getBodyDownloadFileName()));
-            file.save(responseDto.getHttpResponse().getBody());
+            file.setSelectedFile(new File(response.getHttpResponse().getBodyDownloadFileName()));
+            file.save(response.getHttpResponse().getBody());
         }).execute();
     }
 }
