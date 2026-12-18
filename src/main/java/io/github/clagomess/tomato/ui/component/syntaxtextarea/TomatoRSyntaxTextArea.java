@@ -33,7 +33,7 @@ public class TomatoRSyntaxTextArea extends RSyntaxTextArea {
     public TomatoRSyntaxTextArea() {
         setSyntaxEditingStyle(SyntaxConstants.SYNTAX_STYLE_NONE);
         setCodeFoldingEnabled(true);
-        setLineWrap(false);
+        setLineWrap(true);
         setHighlightSecondaryLanguages(false);
         theme.apply(this);
 

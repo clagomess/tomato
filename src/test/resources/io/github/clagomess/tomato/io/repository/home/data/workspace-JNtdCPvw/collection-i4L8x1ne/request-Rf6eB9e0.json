@@ -1,0 +1,29 @@
+{
+  "id" : "Rf6eB9e0",
+  "createTime" : "2026-12-17T15:27:57",
+  "updateTime" : "2026-12-17T15:28:52",
+  "name" : "Response large-json gzip",
+  "method" : "GET",
+  "url" : "{{echoServer}}/large-file.json",
+  "urlParam" : {
+    "charset" : "UTF-8",
+    "path" : [ ],
+    "query" : [ ]
+  },
+  "headers" : [ {
+    "key" : "accept-encoding",
+    "value" : "gzip",
+    "selected" : true
+  } ],
+  "cookies" : [ ],
+  "auth" : {
+    "type" : "NO_AUTH"
+  },
+  "body" : {
+    "type" : "NO_BODY",
+    "charset" : "UTF-8"
+  },
+  "config" : {
+    "proxyId" : null
+  }
+}
