@@ -15,6 +15,8 @@ import static io.github.clagomess.tomato.publisher.base.EventTypeEnum.INSERTED;
 
 @RequiredArgsConstructor
 public class BaseRequestPopUpMenuController {
+    protected static final String DUPLICATE_PREFIX = "Copy ";
+
     private final RequestRepository requestRepository;
 
     public BaseRequestPopUpMenuController() {
@@ -30,7 +32,7 @@ public class BaseRequestPopUpMenuController {
         var request = requestRepository.load(requestHead)
                 .map(RequestMapper.INSTANCE::duplicate)
                 .orElseThrow();
-        request.setName(request.getName() + " Copy");
+        request.setName(DUPLICATE_PREFIX + request.getName());
 
         var filePath = requestRepository.save(
                 requestHead.getParent().getPath(),

@@ -14,6 +14,7 @@ import org.junit.jupiter.api.Test;
 import java.io.IOException;
 import java.util.concurrent.atomic.AtomicBoolean;
 
+import static io.github.clagomess.tomato.controller.component.popupmenu.BaseRequestPopUpMenuController.DUPLICATE_PREFIX;
 import static io.github.clagomess.tomato.publisher.base.EventTypeEnum.INSERTED;
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -43,7 +44,7 @@ class BaseRequestPopUpMenuControllerTest extends RepositoryStubs {
                     Assertions.assertThat(event.getEvent().getId())
                             .isNotEqualTo(head.getId());
                     Assertions.assertThat(event.getEvent().getName())
-                            .contains("Copy");
+                            .contains(DUPLICATE_PREFIX);
 
                     Assertions.assertThat(event.getEvent().getPath())
                             .isFile()
