@@ -1,9 +1,11 @@
 package io.github.clagomess.tomato.ui.main.request;
 
 import io.github.clagomess.tomato.controller.main.request.RequestSplitPaneController;
+import io.github.clagomess.tomato.dto.ResponseDto;
 import io.github.clagomess.tomato.dto.data.RequestDto;
 import io.github.clagomess.tomato.dto.key.TabKey;
 import io.github.clagomess.tomato.dto.tree.RequestHeadDto;
+import io.github.clagomess.tomato.io.http.HttpService;
 import io.github.clagomess.tomato.ui.component.*;
 import io.github.clagomess.tomato.ui.component.envtextfield.EnvTextField;
 import io.github.clagomess.tomato.ui.component.envtextfield.EnvTextfieldOptions;
@@ -22,6 +24,7 @@ import javax.swing.border.MatteBorder;
 import java.awt.*;
 import java.awt.event.KeyEvent;
 import java.util.Arrays;
+import java.util.concurrent.atomic.AtomicReference;
 
 import static io.github.clagomess.tomato.ui.component.PreventDefaultFrame.disposeIfExists;
 import static javax.swing.SwingUtilities.invokeLater;
@@ -184,30 +187,28 @@ public class RequestSplitPane extends JPanel {
     public void btnSendRequestAction(){
         if(!canPerformRequest()) return;
 
-        btnSendRequest.setEnabled(false);
-        btnCancelRequest.setEnabled(true);
-        responseContent.reset();
+        AtomicReference<HttpService> httpService = new AtomicReference<>();
+        AtomicReference<ResponseDto> response = new AtomicReference<>();
 
-        Arrays.stream(btnCancelRequest.getActionListeners())
-                .forEach(btnCancelRequest::removeActionListener);
-
-        Thread requestThread = controller.sendRequest(
-                requestHeadDto,
-                requestDto,
-                response -> invokeLater(() -> {
-                    if(response != null) responseContent.update(response);
-                    btnSendRequest.setEnabled(true);
+        new WaitExecution(this, btnSendRequest)
+                .thenBackground(() -> httpService.set(new HttpService(requestHeadDto, requestDto)))
+                .thenEdt(() -> {
+                    Arrays.stream(btnCancelRequest.getActionListeners())
+                            .forEach(btnCancelRequest::removeActionListener);
+                    btnCancelRequest.setEnabled(true);
+                    btnCancelRequest.addActionListener(l -> btnCancelRequest.setEnabled(false));
+                    responseContent.reset();
+                })
+                .thenBackground(() -> {
+                    var requestThread = Thread.currentThread();
+                    btnCancelRequest.addActionListener(l -> requestThread.interrupt());
+                    response.set(httpService.get().perform());
+                })
+                .thenEdt(() -> {
                     btnCancelRequest.setEnabled(false);
-                }),
-                throwable -> invokeLater(() ->
-                    new ExceptionDialog(this, throwable)
-                )
-        );
-
-        btnCancelRequest.addActionListener(l -> {
-            btnCancelRequest.setEnabled(false);
-            requestThread.interrupt();
-        });
+                    if(response.get() != null) responseContent.update(response.get());
+                })
+                .execute();
     }
 
     public void btnViewRenderedUrlAction(){
